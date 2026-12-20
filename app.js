@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "christmas-card-studio:v1";
+  const STORAGE_KEY = "christmas-card-popup-book:v1";
   const CARD_BACKGROUND = "./assets/backgrounds/tree-card-empty.webp";
   const CARD_THUMBNAIL = "./assets/backgrounds/tree-card.webp";
   const TREE_ARTWORK = "./assets/backgrounds/tree-mask.png";
