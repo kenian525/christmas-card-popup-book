@@ -3036,6 +3036,28 @@ textarea:focus-visible {
   mix-blend-mode: soft-light;
 }
 
+.book-page::before {
+  position: absolute;
+  bottom: 4.2%;
+  z-index: 9;
+  color: rgba(66, 78, 48, 0.3);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(5px, 1.25cqw, 9px);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  pointer-events: none;
+}
+
+.book-page--left::before {
+  left: 12%;
+  content: "MERRY & BRIGHT";
+}
+
+.book-page--right::before {
+  right: 12%;
+  content: "PLATE 01 · CHRISTMAS";
+}
+
 .book-terrain,
 .book-path {
   position: absolute;
@@ -3316,7 +3338,7 @@ textarea:focus-visible {
   position: absolute;
   bottom: 4.5%;
   left: 50%;
-  width: 72%;
+  width: 82%;
   aspect-ratio: 450 / 600;
   opacity: 1;
   pointer-events: none;
@@ -3358,7 +3380,7 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   opacity: calc(0.62 + (10 - var(--edge-depth)) * 0.035);
-  background: linear-gradient(180deg, #27523e, #112e23 68%, #071711);
+  background: linear-gradient(180deg, #35644a, #1b432f 66%, #0d271c);
   -webkit-mask: url("./assets/backgrounds/tree-mask.png") center / 100% 100% no-repeat;
   mask: url("./assets/backgrounds/tree-mask.png") center / 100% 100% no-repeat;
   transform:
@@ -3373,7 +3395,7 @@ textarea:focus-visible {
   z-index: 2;
   object-fit: fill;
   opacity: 0.98;
-  filter: brightness(0.39) saturate(0.84) sepia(0.33) hue-rotate(58deg);
+  filter: brightness(0.43) saturate(0.86) sepia(0.31) hue-rotate(58deg);
   transform: translateZ(0);
 }
 
@@ -3482,6 +3504,7 @@ textarea:focus-visible {
 
 .book-placed-layer {
   z-index: 20;
+  transform: translateZ(58px);
   transform-style: preserve-3d;
 }
 
@@ -3542,6 +3565,7 @@ textarea:focus-visible {
 
 .book-text-layer {
   z-index: 25;
+  transform: translateZ(76px);
 }
 
 .book-text-block {

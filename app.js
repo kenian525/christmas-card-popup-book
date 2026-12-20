@@ -851,7 +851,7 @@
       item.setAttribute("aria-label", asset.name);
       item.style.left = `${point.x}%`;
       item.style.top = `${point.y}%`;
-      item.style.width = `${clamp(elementState.size * 0.78, 6, 25)}%`;
+      item.style.width = `${clamp(elementState.size * 0.92, 6.5, 29)}%`;
       item.style.transform = `translate(-50%, -50%) rotate(${elementState.rotation}deg)`;
       item.style.setProperty("--item-art", `url("${asset.src}")`);
       item.style.setProperty(
@@ -2466,9 +2466,9 @@
 
     const treeStart = timeline.treeStart;
     const treeAlpha = smoothStep(treeStart, treeStart + 0.28, time);
-    const treeWidth = 506;
-    const treeHeight = 675;
-    const treeX = 107;
+    const treeWidth = 590;
+    const treeHeight = 787;
+    const treeX = 65;
     const treeY = bookTop + stageHeight - 34 - treeHeight;
     const darkShape = getTintedPaperShape(videoTreeSilhouette, "#193b2d");
     const shadowShape = getTintedPaperShape(videoTreeSilhouette, "#10271e");
@@ -2563,7 +2563,7 @@
       const rise = smoothStep(0, 0.72, itemProgress);
       const settle = smoothStep(0.72, 1, itemProgress);
       const scale = 0.28 + rise * 0.8 - settle * 0.08;
-      const width = (clamp(item.size * 0.78, 6, 25) / 100) * stageWidth;
+      const width = (clamp(item.size * 0.92, 6.5, 29) / 100) * stageWidth;
       const height = width * (image.naturalHeight / image.naturalWidth);
       context.save();
       context.globalAlpha = smoothStep(0, 0.22, itemProgress);
