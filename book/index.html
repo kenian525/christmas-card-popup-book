@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#701819" />
+    <meta property="og:title" content="小小的树 · 圣诞立体书">
+    <meta property="og:description" content="翻开会下雪的立体书，点点小猫，装扮圣诞树，写一封圣诞来信。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://kenian525.github.io/christmas-card-popup-book/book/cover.jpg">
+    <meta property="og:image:width" content="1080"><meta property="og:image:height" content="1440">
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta
+      name="description"
+      content="翻开手绘圣诞立体书，和小猫一起接圣诞树、喝热可可。挑选装饰，写下祝福，保存一段专属动画。"
+    />
+    <link rel="icon" href="../assets/elements/star.webp"><title>小小的树 · 圣诞立体书</title>
+    <link
+      rel="preload"
+      as="image"
+      href="../assets/backgrounds/tree-card.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="../assets/fonts/liansheng-subset.css" />
+    <link rel="stylesheet" href="editor.css" />
+    <link rel="stylesheet" href="book.css">
+  </head>
+  <body>
+    <div class="page-atmosphere" aria-hidden="true">
+      <span class="page-orbit page-orbit--one"></span>
+      <span class="page-orbit page-orbit--two"></span>
+    </div>
+
+    <main class="app-shell" id="editorApp" hidden>
+      <header class="topbar">
+        <button class="icon-button" id="resetButton" type="button" aria-label="重新制作贺卡">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.5 8.5A8 8 0 1 1 4 14" />
+            <path d="M4.5 3.5v5h5" />
+          </svg>
+        </button>
+        <button class="primary-button primary-button--compact" id="openPreviewButton" type="button">
+          预览立体书
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M14 7l5 5-5 5" />
+          </svg>
+        </button>
+        <span class="visually-hidden" id="saveStatus" role="status" aria-live="polite">已自动保存</span>
+      </header>
+
+      <section class="editor-stage" aria-label="贺卡编辑区">
+        <div class="card-stage">
+          <div class="card-mount" id="editorCardMount"></div>
+        </div>
+      </section>
+
+      <section class="editor-drawer" aria-label="贺卡编辑工具" data-active-panel="theme">
+        <nav class="editor-tabs" role="tablist" aria-label="编辑分类">
+          <button
+            class="editor-tab is-active"
+            id="tab-button-theme"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tab-panel-theme"
+            data-tab="theme"
+          >
+            背景
+          </button>
+          <button
+            class="editor-tab"
+            id="tab-button-decor"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-decor"
+            data-tab="decor"
+          >
+            装饰
+          </button>
+          <button
+            class="editor-tab"
+            id="tab-button-text"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-panel-text"
+            data-tab="text"
+          >
+            文字
+          </button>
+        </nav>
+
+        <div class="editor-panels">
+          <section
+            class="editor-panel"
+            id="tab-panel-theme"
+            role="tabpanel"
+            aria-labelledby="tab-button-theme"
+            data-panel="theme"
+          >
+            <div class="theme-grid" id="themeGrid"></div>
+          </section>
+
+          <section
+            class="editor-panel"
+            id="tab-panel-decor"
+            role="tabpanel"
+            aria-labelledby="tab-button-decor"
+            data-panel="decor"
+            hidden
+          >
+            <div class="decor-toolbar">
+              <span class="decor-swipe-hint" aria-hidden="true">左右滑动 ›</span>
+              <button class="text-button" id="clearDecorButton" type="button">全部移除</button>
+            </div>
+            <div class="decor-grid" id="decorGrid"></div>
+          </section>
+
+          <section
+            class="editor-panel"
+            id="tab-panel-text"
+            role="tabpanel"
+            aria-labelledby="tab-button-text"
+            data-panel="text"
+            hidden
+          >
+            <form class="text-form" id="textForm" autocomplete="off">
+              <label class="field field--wide field--message">
+                <span>贺卡文字</span>
+                <textarea
+                  id="cardTextInput"
+                  name="cardText"
+                  rows="3"
+                  maxlength="80"
+                  placeholder="写下一段想对 TA 说的话……"
+                ></textarea>
+                <small id="cardTextCount">0 / 80</small>
+              </label>
+              <div class="text-style-row">
+                <span>对齐方式</span>
+                <div class="text-align-options" role="group" aria-label="文字对齐方式">
+                  <button
+                    class="text-align-button is-selected"
+                    type="button"
+                    data-align="center"
+                    aria-pressed="true"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 7h14M8 12h8M5 17h14" />
+                    </svg>
+                    居中
+                  </button>
+                  <button
+                    class="text-align-button"
+                    type="button"
+                    data-align="left"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 7h14M5 12h9M5 17h13" />
+                    </svg>
+                    左对齐
+                  </button>
+                </div>
+              </div>
+              <div class="text-style-row">
+                <span>文字颜色</span>
+                <div class="text-color-options" role="group" aria-label="文字颜色">
+                  <button
+                    class="text-color-button text-color-button--berry is-selected"
+                    type="button"
+                    data-color="berry"
+                    aria-label="深红色"
+                    aria-pressed="true"
+                  ></button>
+                  <button
+                    class="text-color-button text-color-button--forest"
+                    type="button"
+                    data-color="forest"
+                    aria-label="松绿色"
+                    aria-pressed="false"
+                  ></button>
+                  <button
+                    class="text-color-button text-color-button--gold"
+                    type="button"
+                    data-color="gold"
+                    aria-label="暖金色"
+                    aria-pressed="false"
+                  ></button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+        </div>
+      </section>
+    </main>
+
+<section id="theatre" aria-label="圣诞立体书"><canvas id="stage"></canvas><div id="tools" hidden>
+<header class="bookbar">
+<button class="pill" id="edit"><svg viewBox="0 0 24 24"><path d="M15 5L19 9M4 20l4.5-1L20 7.5a2.8 2.8 0 0 0-4-4L4.8 15z"/></svg>制作贺卡</button>
+<div class="righttools"><button class="round" id="sound" aria-label="关闭音乐"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="mute" d="M3 3l18 18"/></svg></button>
+<button class="pill" id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存</button></div></header>
+<div class="talltitle"><div id="handtitle"></div><div id="sub"></div></div>
+<footer class="player">
+<button id="begin" class="mainbtn"><svg viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7-1-10 2v15"/></svg>翻开贺卡</button>
+<div id="transport" hidden><div id="hint"></div>
+<div class="barinner">
+<button id="play" class="round" aria-label="暂停"></button>
+<nav aria-label="翻页"><button data-index="0">封面</button><button data-index="1">雪中小屋</button><button data-index="2">壁炉派对</button><button data-index="3">圣诞来信</button></nav>
+<button id="rewind" class="round" aria-label="从头播放"><svg viewBox="0 0 24 24"><path d="M4.5 5v6H10M5 10a8 8 0 1 1 .4 5"/></svg></button>
+</div><input type="range" id="seek" aria-label="动画进度" min="0" max="24" step=".01" value="0"></div></footer></div>
+<div id="waiting" role="status">正在装订你的圣诞书…</div>
+<dialog id="saveMenu"><form method="dialog"><button aria-label="关闭" class="cross">×</button></form><h2>收好这份圣诞心意</h2><button id="film">保存立体书视频</button><button id="still">保存这一页</button><button id="flatImage">保存原版贺卡图片</button><button id="share">分享贺卡</button><p id="shareInfo"></p></dialog>
+<dialog id="reading"><button id="shutLetter" aria-label="收起信纸" class="cross">×</button><img id="fullLetter" alt="圣诞来信"></dialog>
+<div id="record" hidden>正在保存动画 <span id="percent">0%</span><button id="abort">取消</button></div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="three.min.js"></script><script src="editor.js"></script><script src="engine.js"></script><script src="paint.js"></script><script src="scenes.js"></script><script src="motion.js"></script><script src="mp4-muxer.js"></script><script src="export.js"></script><script src="player.js"></script></body></html>
+
